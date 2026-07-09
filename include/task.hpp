@@ -9,15 +9,40 @@ class Task{
         bool done;
 
     public:
-        //Constructor
+        /**
+        @brief Create a Task
+        @param title Title of Task
+        */
         Task(std::string title);    
         
-        //setter
+    
+        //Setter
+        /**
+        @brief Set A new Title, for an existing Task
+        @param newTitle new Title
+        */
         void setTitle(std::string newTitle);
+
+        /**
+        @brief Mark Task as Done
+         */
         void markDone();
+
+        /**
+        @brief Mark Task as Undone
+        */
         void markUndone();
 
         //getter
+        /**
+        @brief check if the Task is done
+        @return true if the task is done, false otherwise
+         */
         bool isDone();
+
+        /**
+        @brief Return the Title of the Task
+        @return Task Title
+        */
         std::string getTitle();
 };
