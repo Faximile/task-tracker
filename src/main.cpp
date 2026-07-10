@@ -1,37 +1,38 @@
+#include <cstddef>
 #include <iostream>
 #include <string>
 #include <vector>
 #include "Task.hpp"
 #include "task.hpp"
 
+void createTask(std::vector<Task>& tasks);
+void showTask(std::vector<Task>& tasks);
+
 
 int main ()
 {
-    /*
-    Task task("from the beginning ");
-
-    std::cout << task.getTitle();
-
-    task.setTitle("to the ");
-    task.markDone();
-
-    std::cout << task.getTitle();
-    if(task.isDone()){
-        std::cout << "end\n";
-    }
-    */
-    
     std::vector<Task> tasks;
-    std::string title;
 
-    std::cout << "Title:";
+    createTask(tasks);
+    createTask(tasks);
+    createTask(tasks);
+    showTask(tasks);
 
-    std::getline(std::cin, title);
-
-    Task newTask(title);
-    tasks.push_back(newTask);
-
-    std::cout << "Task created:" << title;
-    
     return 0;
+}
+
+void createTask(std::vector<Task>& tasks){
+    std::string title;
+    std::cout << "Title: ";
+    std::getline(std::cin, title);
+    Task newTask(title);
+
+    tasks.push_back(newTask);
+}
+
+void showTask(std::vector<Task>& tasks){
+    std::cout << "Task created: ";
+    for(int position = 0; position < tasks.size(); position++){
+        std::cout << tasks.at(position).getTitle();
+    }
 }
